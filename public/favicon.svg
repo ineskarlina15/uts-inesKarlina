@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- KopiKu Coffee Bean Heart Icon (Transparent Background) -->
+  <g id="coffee-beans-heart" transform="translate(4, -8)">
+    
+    <!-- ==================== BEAN 1 (LEFT / BACK BEAN) ==================== -->
+    <g id="bean-left">
+      <!-- Dark Left-Back Side -->
+      <path d="M 135 152
+               C 175 125, 240 145, 265 195
+               C 230 225, 178 280, 205 348
+               C 155 335, 102 265, 102 220
+               C 102 178, 115 160, 135 152 Z"
+            fill="#3A1710" />
+
+      <!-- Highlight on Left Edge -->
+      <path d="M 125 175
+               C 110 205, 110 245, 138 275
+               C 128 250, 126 215, 138 185
+               C 133 180, 128 177, 125 175 Z"
+            fill="#804131"
+            opacity="0.65" />
+
+      <!-- Inner Warmer Right Half of Left Bean -->
+      <path d="M 135 152
+               C 180 128, 245 150, 268 200
+               C 215 235, 185 285, 205 348
+               C 192 342, 175 320, 175 295
+               C 175 250, 210 215, 175 172
+               C 158 155, 145 152, 135 152 Z"
+            fill="#5E2B20" />
+
+      <!-- Left Bean Center Curved Crease (White Line) -->
+      <path d="M 136 150
+               C 180 170, 222 225, 188 285
+               C 175 310, 190 338, 205 348"
+            stroke="#FFFFFF"
+            stroke-width="16"
+            stroke-linecap="round"
+            stroke-linejoin="round" />
+    </g>
+
+    <!-- ==================== BEAN 2 (RIGHT / FRONT BEAN) ==================== -->
+    <g id="bean-right">
+      <!-- Base Shape / Dark Underbelly -->
+      <path d="M 268 160
+               C 335 145, 395 185, 410 250
+               C 420 305, 385 365, 305 385
+               C 245 400, 230 350, 242 310
+               C 255 240, 232 185, 268 160 Z"
+            fill="#32130C" />
+
+      <!-- Upper Warm Brown Surface -->
+      <path d="M 270 162
+               C 335 145, 390 180, 400 240
+               C 355 252, 265 315, 238 375
+               C 230 355, 238 315, 248 280
+               C 260 230, 246 185, 270 162 Z"
+            fill="#5E2B20" />
+
+      <!-- Top Soft Highlight -->
+      <path d="M 295 172
+               C 338 165, 368 185, 362 205
+               C 342 198, 315 190, 290 182
+               C 292 178, 294 175, 295 172 Z"
+            fill="#8E4837"
+            opacity="0.75" />
+
+      <!-- Right Bean Center Curved Crease (White Line) -->
+      <path d="M 270 162
+               C 230 225, 345 265, 238 376"
+            stroke="#FFFFFF"
+            stroke-width="16"
+            stroke-linecap="round"
+            stroke-linejoin="round" />
+    </g>
+
+  </g>
+</svg>
