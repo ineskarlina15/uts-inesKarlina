@@ -1,4 +1,11 @@
-import { Coffee, Clock, MapPin, Phone, Heart } from "lucide-react";
+import { Coffee, Clock, MapPin, Phone } from "lucide-react";
+
+const FOOTER_CATEGORIES = [
+  "Kopi Spesialti & Espresso",
+  "Matcha & Cokelat Klasik",
+  "Makanan Utama & Aglio Olio",
+  "Croissant Mentega & Pastry",
+];
 
 export default function Footer() {
   return (
@@ -35,22 +42,12 @@ export default function Footer() {
               Kategori Menu
             </h4>
             <ul className="space-y-2 text-xs text-stone-400">
-              <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-rosewood"></span>
-                <span>Kopi Spesialti & Espresso</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-rosewood"></span>
-                <span>Matcha & Cokelat Klasik</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-rosewood"></span>
-                <span>Makanan Utama & Aglio Olio</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-rosewood"></span>
-                <span>Croissant Mentega & Pastry</span>
-              </li>
+              {FOOTER_CATEGORIES.map((label) => (
+                <li key={label} className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-rosewood" />
+                  <span>{label}</span>
+                </li>
+              ))}
             </ul>
           </div>
 

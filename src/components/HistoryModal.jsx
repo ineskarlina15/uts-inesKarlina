@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Receipt, Calendar, RotateCcw, AlertTriangle, ChevronRight, Printer } from "lucide-react";
 import Modal from "./Modal";
+import ReceiptView from "./ReceiptView";
 import { formatRupiah } from "../utils/pricing";
 
 export default function HistoryModal({
@@ -128,68 +129,12 @@ export default function HistoryModal({
 
                   
                   {isSelected && (
-                    <div id="printable-receipt" className="mt-4 pt-4 border-t border-dashed border-stone-300 text-xs text-stone-700 bg-stone-50 -mx-4 -mb-4 p-4 rounded-b-xl space-y-2">
-                      <div className="text-center pb-2 border-b border-stone-200">
-                        <p className="font-extrabold text-coffee text-sm uppercase tracking-wider">
-                          KopiKu Official Receipt
-                        </p>
-                        <p className="text-[11px] text-stone-500">
-                          Pelanggan: Ines Karlina • Status: Lunas
-                        </p>
-                        <div className="mt-1 flex items-center justify-center gap-1.5">
-                          <span className="px-2 py-0.5 rounded-full bg-rosewood/10 text-rosewood text-[10px] font-bold">
-                            {order.orderType === "Dine In"
-                              ? `Dine In — Meja #${order.tableNumber || "01"}`
-                              : "Takeaway (Bawa Pulang)"}
-                          </span>
-                        </div>
-                        {order.notes && (
-                          <p className="text-[10px] text-stone-600 mt-1 italic">
-                            Catatan: &ldquo;{order.notes}&rdquo;
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="space-y-1.5 py-2">
-                        {order.items.map((it) => (
-                          <div key={it.id} className="flex justify-between">
-                            <span>
-                              {it.name} <strong className="text-coffee">x{it.quantity}</strong>
-                            </span>
-                            <span className="font-medium text-stone-900">
-                              {formatRupiah(it.price * it.quantity)}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="border-t border-stone-200 pt-2 space-y-1">
-                        <div className="flex justify-between text-stone-600">
-                          <span>Subtotal</span>
-                          <span>{formatRupiah(order.summary.subtotal)}</span>
-                        </div>
-                        {order.summary.discountAmount > 0 && (
-                          <div className="flex justify-between text-green-700">
-                            <span>Diskon ({order.summary.promo?.code || "Promo"})</span>
-                            <span>-{formatRupiah(order.summary.discountAmount)}</span>
-                          </div>
-                        )}
-                        <div className="flex justify-between text-stone-600">
-                          <span>Pajak (10%)</span>
-                          <span>{formatRupiah(order.summary.taxAmount)}</span>
-                        </div>
-                        <div className="flex justify-between text-sm font-extrabold text-coffee pt-1 border-t border-stone-300">
-                          <span>Total Dibayar</span>
-                          <span className="text-rosewood">
-                            {formatRupiah(order.summary.grandTotal)}
-                          </span>
-                        </div>
-                      </div>
-
+                    <div className="mt-4 pt-3 border-t border-dashed border-stone-200 space-y-3">
+                      <ReceiptView order={order} />
                       <button
                         type="button"
                         onClick={() => window.print()}
-                        className="w-full mt-3 py-2 bg-stone-200/90 hover:bg-stone-300 text-coffee text-[11px] font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-98"
+                        className="print:hidden w-full py-2 bg-stone-200/90 hover:bg-stone-300 text-coffee text-[11px] font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-98"
                       >
                         <Printer className="w-3.5 h-3.5 text-stone-700" />
                         <span>Cetak Struk Ini</span>

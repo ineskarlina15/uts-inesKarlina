@@ -152,3 +152,8 @@ export const initialMenuItems = [
 ];
 
 export const CATEGORIES = ["Semua", "Kopi", "Non-Kopi", "Makanan", "Snack", "Favorit"];
+
+export const HERO_FEATURED_IDS = [5, 14, 3, 6, 9];
+
+export const FALLBACK_IMAGE =
+  "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&auto=format&fit=crop&q=80";

@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { X, Trash2, Plus, Minus, Tag, ArrowRight, ShoppingBag, Utensils, FileText } from "lucide-react";
+import { X, Trash2, Plus, Minus, Tag, ArrowRight, ShoppingBag, Utensils } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import { formatRupiah } from "../utils/pricing";
+import { FALLBACK_IMAGE } from "../data/menu";
 
 export default function CartDrawer({ isOpen, onClose, onCheckoutSuccess }) {
   const {
@@ -32,9 +33,11 @@ export default function CartDrawer({ isOpen, onClose, onCheckoutSuccess }) {
     if (items.length === 0) return;
     onCheckoutSuccess(summary, items, {
       orderType,
-      tableNumber: orderType === "Dine In" ? (tableNumber.trim() || "01") : "",
+      tableNumber: orderType === "Dine In" ? tableNumber.trim() || "01" : "",
       notes: orderNotes.trim(),
     });
+    setTableNumber("");
+    setOrderNotes("");
   };
 
   return (
@@ -88,6 +91,10 @@ export default function CartDrawer({ isOpen, onClose, onCheckoutSuccess }) {
                   <img
                     src={item.image}
                     alt={item.name}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = FALLBACK_IMAGE;
+                    }}
                     className="w-16 h-16 rounded-lg object-cover bg-stone-200 shrink-0"
                   />
                   <div className="flex-1 min-w-0">
@@ -214,31 +221,24 @@ export default function CartDrawer({ isOpen, onClose, onCheckoutSuccess }) {
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setOrderType("Dine In")}
-                    className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
-                      orderType === "Dine In"
-                        ? "bg-gradient-to-r from-[#8C2F4F] to-[#40222E] text-white border-transparent shadow-xs"
-                        : "bg-stone-50 text-stone-600 border-stone-200 hover:bg-stone-100"
-                    }`}
-                  >
-                    <Utensils className="w-3.5 h-3.5" />
-                    <span>Dine In</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setOrderType("Takeaway")}
-                    className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
-                      orderType === "Takeaway"
-                        ? "bg-gradient-to-r from-[#8C2F4F] to-[#40222E] text-white border-transparent shadow-xs"
-                        : "bg-stone-50 text-stone-600 border-stone-200 hover:bg-stone-100"
-                    }`}
-                  >
-                    <ShoppingBag className="w-3.5 h-3.5" />
-                    <span>Takeaway</span>
-                  </button>
+                  {[
+                    { type: "Dine In", Icon: Utensils },
+                    { type: "Takeaway", Icon: ShoppingBag },
+                  ].map(({ type, Icon }) => (
+                    <button
+                      key={type}
+                      type="button"
+                      onClick={() => setOrderType(type)}
+                      className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
+                        orderType === type
+                          ? "bg-gradient-to-r from-[#8C2F4F] to-[#40222E] text-white border-transparent shadow-xs"
+                          : "bg-stone-50 text-stone-600 border-stone-200 hover:bg-stone-100"
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      <span>{type}</span>
+                    </button>
+                  ))}
                 </div>
 
                 {orderType === "Dine In" ? (

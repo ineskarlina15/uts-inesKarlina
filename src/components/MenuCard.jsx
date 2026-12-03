@@ -1,7 +1,7 @@
 import { Info, Heart, MessageCircle, Plus, Check } from "lucide-react";
 import { formatRupiah } from "../utils/pricing";
+import { FALLBACK_IMAGE } from "../data/menu";
 import StarRating from "./StarRating";
-import { useState } from "react";
 
 export default function MenuCard({
   item,
@@ -12,20 +12,18 @@ export default function MenuCard({
   onAddToCart,
   cartQuantity = 0,
 }) {
-  const [imgSrc, setImgSrc] = useState(item.image);
   const isOutOfStock = item.stock <= 0;
   const isMaxInCart = cartQuantity >= item.stock;
 
   return (
     <article className="group bg-white rounded-2xl border border-stone-200/80 shadow-xs hover:border-rosewood/30 hover:shadow-lg hover:shadow-stone-300/40 transition-all duration-300 flex flex-col overflow-hidden">
-      
-      {/* Gambar Menu */}
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-100">
         <img
-          src={imgSrc}
+          src={item.image}
           alt={item.name}
-          onError={() => {
-            setImgSrc("https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&auto=format&fit=crop&q=80");
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = FALLBACK_IMAGE;
           }}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           loading="lazy"

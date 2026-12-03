@@ -1,36 +1,8 @@
 import { useMemo, useState, useEffect } from "react";
 import { SearchX } from "lucide-react";
 import MenuCard from "./MenuCard";
-import { CATEGORIES } from "../data/menu";
+import { CATEGORIES, HERO_FEATURED_IDS } from "../data/menu";
 import { formatRupiah } from "../utils/pricing";
-
-const HERO_FEATURED = [
-  {
-    image: "/images/cappuccino.jpg",
-    name: "Cappuccino Kebun",
-    price: 28000,
-  },
-  {
-    image: "/images/croissant.jpg",
-    name: "Croissant Mentega Perancis",
-    price: 26000,
-  },
-  {
-    image: "/images/kopi-susu.jpg",
-    name: "Kopi Susu Gula Aren",
-    price: 28000,
-  },
-  {
-    image: "/images/matcha-latte.jpg",
-    name: "Matcha Green Tea Latte",
-    price: 32000,
-  },
-  {
-    image: "/images/nasi-goreng.jpg",
-    name: "Nasi Goreng Kampung KopiKu",
-    price: 38000,
-  },
-];
 
 export default function MainContent({
   menuItems,
@@ -42,22 +14,28 @@ export default function MainContent({
   onOpenComment,
   onAddToCart,
   searchQuery,
+  onResetSearch,
   sortBy,
   onSortChange,
   cartItems = [],
 }) {
   const [heroIndex, setHeroIndex] = useState(0);
 
+  const heroFeatured = useMemo(
+    () => HERO_FEATURED_IDS.map((id) => menuItems.find((item) => item.id === id)).filter(Boolean),
+    [menuItems]
+  );
+
   // Auto-rotate hero menu photos every 3 seconds
   useEffect(() => {
+    if (heroFeatured.length <= 1) return;
     const timer = setInterval(() => {
-      setHeroIndex((prevIndex) => (prevIndex + 1) % HERO_FEATURED.length);
+      setHeroIndex((prev) => (prev + 1) % heroFeatured.length);
     }, 3000);
-
     return () => clearInterval(timer);
-  }, []);
+  }, [heroFeatured.length]);
 
-  const currentHero = HERO_FEATURED[heroIndex];
+  const currentHero = heroFeatured[heroIndex] || menuItems[0];
 
   const categoryCounts = useMemo(() => {
     const counts = { Semua: menuItems.length, Favorit: favorites.length };
@@ -89,28 +67,19 @@ export default function MainContent({
       );
     }
 
-    if (sortBy === "favorite-newest" && activeCategory === "Favorit") {
-      result.sort((a, b) => {
-        const favA = favorites.find((f) => f.id === a.id);
-        const favB = favorites.find((f) => f.id === b.id);
-        return (favB?.addedAt || 0) - (favA?.addedAt || 0);
-      });
-    } else if (sortBy === "favorite-oldest" && activeCategory === "Favorit") {
-      result.sort((a, b) => {
-        const favA = favorites.find((f) => f.id === a.id);
-        const favB = favorites.find((f) => f.id === b.id);
-        return (favA?.addedAt || 0) - (favB?.addedAt || 0);
-      });
-    } else if (sortBy === "price-asc") {
-      result.sort((a, b) => a.price - b.price);
-    } else if (sortBy === "price-desc") {
-      result.sort((a, b) => b.price - a.price);
-    } else if (sortBy === "rating-desc") {
-      result.sort((a, b) => b.rating - a.rating);
-    } else if (sortBy === "name-asc") {
-      result.sort((a, b) => a.name.localeCompare(b.name));
-    } else if (sortBy === "name-desc") {
-      result.sort((a, b) => b.name.localeCompare(a.name));
+    const favMap = new Map(favorites.map((f) => [f.id, f.addedAt || 0]));
+    const sorters = {
+      "favorite-newest": (a, b) => (favMap.get(b.id) || 0) - (favMap.get(a.id) || 0),
+      "favorite-oldest": (a, b) => (favMap.get(a.id) || 0) - (favMap.get(b.id) || 0),
+      "price-asc": (a, b) => a.price - b.price,
+      "price-desc": (a, b) => b.price - a.price,
+      "rating-desc": (a, b) => b.rating - a.rating,
+      "name-asc": (a, b) => a.name.localeCompare(b.name),
+      "name-desc": (a, b) => b.name.localeCompare(a.name),
+    };
+
+    if (sorters[sortBy] && (!sortBy.startsWith("favorite") || activeCategory === "Favorit")) {
+      result.sort(sorters[sortBy]);
     }
 
     return result;
@@ -150,9 +119,9 @@ export default function MainContent({
         {/* Right Column: Rotating Hero Menu Photos (every 3 seconds) + Caption Bar */}
         <div className="relative min-h-[280px] sm:min-h-[340px] md:min-h-full bg-stone-900 flex flex-col justify-end overflow-hidden group">
           {/* Stack of Rotating Images with Smooth Cross-Fade */}
-          {HERO_FEATURED.map((item, idx) => (
+          {heroFeatured.map((item, idx) => (
             <img
-              key={item.name}
+              key={item.id}
               src={item.image}
               alt={item.name}
               className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out ${
@@ -167,12 +136,12 @@ export default function MainContent({
 
           {/* Slideshow Indicator Dots */}
           <div className="absolute top-4 right-4 z-10 flex items-center gap-1.5 bg-black/40 backdrop-blur-xs px-2.5 py-1 rounded-full">
-            {HERO_FEATURED.map((_, idx) => (
+            {heroFeatured.map((item, idx) => (
               <button
-                key={idx}
+                key={item.id}
                 type="button"
                 onClick={() => setHeroIndex(idx)}
-                aria-label={`Lihat foto ${HERO_FEATURED[idx].name}`}
+                aria-label={`Lihat foto ${item.name}`}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
                   idx === heroIndex
                     ? "bg-white w-4"
@@ -288,6 +257,7 @@ export default function MainContent({
               type="button"
               onClick={() => {
                 onSelectCategory("Semua");
+                onResetSearch?.();
               }}
               className="px-4 py-2 bg-coffee text-white text-xs font-bold rounded-xl hover:bg-coffee/90 transition-colors"
             >

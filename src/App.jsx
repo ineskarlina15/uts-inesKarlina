@@ -6,8 +6,9 @@ import Modal from "./components/Modal";
 import CartDrawer from "./components/CartDrawer";
 import HistoryModal from "./components/HistoryModal";
 import NotificationsModal from "./components/NotificationsModal";
+import ReceiptView from "./components/ReceiptView";
 import StarRating from "./components/StarRating";
-import { initialMenuItems } from "./data/menu";
+import { initialMenuItems, FALLBACK_IMAGE } from "./data/menu";
 import { formatRupiah } from "./utils/pricing";
 import { ToastProvider, useToast } from "./context/ToastContext";
 import { NotificationProvider, useNotifications } from "./context/NotificationContext";
@@ -222,9 +223,11 @@ function KopiKuApp() {
             setCommentItem(item);
             setCommentError("");
             setCommentText("");
+            setCommentRating(5);
           }}
           onAddToCart={(item) => addToCart(item, 1)}
           searchQuery={searchQuery}
+          onResetSearch={() => setSearchQuery("")}
           sortBy={sortBy}
           onSortChange={setSortBy}
           cartItems={cartItems}
@@ -247,6 +250,10 @@ function KopiKuApp() {
               <img
                 src={infoItem.image}
                 alt={infoItem.name}
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = FALLBACK_IMAGE;
+                }}
                 className="w-full h-full object-cover"
               />
               <span className="absolute top-3 left-3 px-3 py-1 bg-coffee/85 text-lemon text-xs font-semibold rounded-full shadow">
@@ -467,62 +474,9 @@ function KopiKuApp() {
             </div>
 
 
-            <div id="printable-receipt" className="p-4 bg-stone-50 border border-stone-200 rounded-2xl text-left text-xs space-y-3 font-mono">
-              <div className="text-center pb-2 border-b border-dashed border-stone-300">
-                <p className="font-bold text-coffee text-sm">KopiKu Cafe — Ines Karlina</p>
-                <p className="text-[10px] text-stone-500">
-                  {receiptOrder.date} • {receiptOrder.time}
-                </p>
-                <div className="mt-1.5 flex items-center justify-center gap-1.5">
-                  <span className="px-2.5 py-0.5 rounded-full bg-rosewood/10 text-rosewood text-[10px] font-bold">
-                    {receiptOrder.orderType === "Dine In"
-                      ? `Dine In — Meja #${receiptOrder.tableNumber || "01"}`
-                      : "Takeaway (Bawa Pulang)"}
-                  </span>
-                </div>
-                {receiptOrder.notes && (
-                  <p className="text-[10px] text-stone-600 mt-1 italic">
-                    Catatan: &ldquo;{receiptOrder.notes}&rdquo;
-                  </p>
-                )}
-              </div>
+            <ReceiptView order={receiptOrder} />
 
-              <div className="space-y-1.5 max-h-40 overflow-y-auto">
-                {receiptOrder.items.map((it) => (
-                  <div key={it.id} className="flex justify-between">
-                    <span>
-                      {it.name} x{it.quantity}
-                    </span>
-                    <span>{formatRupiah(it.price * it.quantity)}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="border-t border-dashed border-stone-300 pt-2 space-y-1 text-stone-600">
-                <div className="flex justify-between">
-                  <span>Subtotal</span>
-                  <span>{formatRupiah(receiptOrder.summary.subtotal)}</span>
-                </div>
-                {receiptOrder.summary.discountAmount > 0 && (
-                  <div className="flex justify-between text-green-700">
-                    <span>Diskon ({receiptOrder.summary.promo?.code || "Promo"})</span>
-                    <span>-{formatRupiah(receiptOrder.summary.discountAmount)}</span>
-                  </div>
-                )}
-                <div className="flex justify-between">
-                  <span>Pajak Resto 10%</span>
-                  <span>{formatRupiah(receiptOrder.summary.taxAmount)}</span>
-                </div>
-                <div className="flex justify-between text-sm font-bold text-coffee pt-1 border-t border-stone-300">
-                  <span>Grand Total</span>
-                  <span className="text-rosewood">
-                    {formatRupiah(receiptOrder.summary.grandTotal)}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 pt-1">
+            <div className="flex items-center gap-2 pt-1 print:hidden">
               <button
                 type="button"
                 onClick={() => window.print()}

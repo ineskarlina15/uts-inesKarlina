@@ -22,7 +22,7 @@ Aplikasi ini memenuhi 100% kriteria UTS React Fundamental dengan fitur manajemen
 ### 2. 🛒 Keranjang Pesanan & Kalkulasi Otomatis
 - Tambah, kurangi kuantitas, atau hapus pesanan dari keranjang (*Cart Drawer*).
 - Validasi stok otomatis (kuantitas tidak dapat melebihi ketersediaan stok).
-- **Voucher Promo Diskon:** Mendukung kode kupon seperti `KOPIHEMAT` (Diskon 10%) dan `INES2026` (Diskon 15%).
+- **Voucher Promo Diskon:** Mendukung kode kupon `UTS25` (Diskon 25%), `KOPI15` (Diskon 15%), dan `HEMAT10` (Diskon 10%).
 - Kalkulasi akurat: **Subtotal**, **Diskon Promo**, **Pajak Restoran 10%**, dan **Grand Total**.
 
 ### 3. 🍽️ Layanan Dine-In / Takeaway & Catatan Pesanan
