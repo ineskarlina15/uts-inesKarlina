@@ -1,4 +1,5 @@
 import { Search, Bell, ShoppingCart, History } from "lucide-react";
+import { motion } from "motion/react";
 import { useCart } from "../context/CartContext";
 import { useNotifications } from "../context/NotificationContext";
 
@@ -79,9 +80,15 @@ export default function Header({
           >
             <ShoppingCart className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white" />
             <span className="text-xs sm:text-sm font-semibold tracking-wide">Keranjang</span>
-            <span className="w-4 h-4 rounded-full bg-white text-rosewood text-[10px] font-bold flex items-center justify-center shrink-0 shadow-2xs">
+            <motion.span
+              key={totalCount}
+              initial={{ scale: 0.65 }}
+              animate={{ scale: 1 }}
+              transition={{ type: "spring", stiffness: 500, damping: 20 }}
+              className="w-4 h-4 rounded-full bg-white text-rosewood text-[10px] font-bold flex items-center justify-center shrink-0 shadow-2xs"
+            >
               {totalCount}
-            </span>
+            </motion.span>
           </button>
         </div>
       </div>

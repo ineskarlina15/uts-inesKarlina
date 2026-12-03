@@ -57,6 +57,7 @@ Menggunakan palet warna modern yang hangat dan elegan:
 - **Framework:** React 19 (Functional Components & Hooks)
 - **Bundler:** Vite 8
 - **Styling:** Tailwind CSS v4
+- **Animation:** Motion (`motion/react`)
 - **Icons:** Lucide React
 - **Storage:** LocalStorage API (Data Menu, Komentar, Favorit, Riwayat Transaksi)
 - **Typography:** Playfair Display & Plus Jakarta Sans

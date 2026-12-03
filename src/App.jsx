@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { MotionConfig } from "motion/react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import MainContent from "./components/MainContent";
@@ -238,13 +239,13 @@ function KopiKuApp() {
       <Footer />
 
 
-      {infoItem && (
-        <Modal
-          isOpen={Boolean(infoItem)}
-          onClose={() => setInfoItem(null)}
-          title={`Detail Menu — ${infoItem.name}`}
-          maxWidth="max-w-lg"
-        >
+      <Modal
+        isOpen={Boolean(infoItem)}
+        onClose={() => setInfoItem(null)}
+        title={infoItem ? `Detail Menu — ${infoItem.name}` : ""}
+        maxWidth="max-w-lg"
+      >
+        {infoItem && (
           <div className="space-y-4">
             <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-stone-100">
               <img
@@ -316,17 +317,17 @@ function KopiKuApp() {
               </button>
             </div>
           </div>
-        </Modal>
-      )}
+        )}
+      </Modal>
 
 
-      {commentItem && (
-        <Modal
-          isOpen={Boolean(commentItem)}
-          onClose={() => setCommentItem(null)}
-          title={`Ulasan & Komentar — ${commentItem.name}`}
-          maxWidth="max-w-lg"
-        >
+      <Modal
+        isOpen={Boolean(commentItem)}
+        onClose={() => setCommentItem(null)}
+        title={commentItem ? `Ulasan & Komentar — ${commentItem.name}` : ""}
+        maxWidth="max-w-lg"
+      >
+        {commentItem && (
           <div className="space-y-6">
 
             <form onSubmit={handleCommentSubmit} className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-3">
@@ -429,8 +430,8 @@ function KopiKuApp() {
               )}
             </div>
           </div>
-        </Modal>
-      )}
+        )}
+      </Modal>
 
 
       <CartDrawer
@@ -454,13 +455,13 @@ function KopiKuApp() {
       />
 
 
-      {receiptOrder && (
-        <Modal
-          isOpen={Boolean(receiptOrder)}
-          onClose={() => setReceiptOrder(null)}
-          title="Bukti Pembayaran Sukses"
-          maxWidth="max-w-md"
-        >
+      <Modal
+        isOpen={Boolean(receiptOrder)}
+        onClose={() => setReceiptOrder(null)}
+        title="Bukti Pembayaran Sukses"
+        maxWidth="max-w-md"
+      >
+        {receiptOrder && (
           <div className="space-y-4 text-center">
             <div className="w-14 h-14 bg-green-100 text-green-700 rounded-full flex items-center justify-center mx-auto">
               <Check className="w-8 h-8 stroke-3" />
@@ -494,20 +495,22 @@ function KopiKuApp() {
               </button>
             </div>
           </div>
-        </Modal>
-      )}
+        )}
+      </Modal>
     </div>
   );
 }
 
 export default function App() {
   return (
-    <ToastProvider>
-      <NotificationProvider>
-        <CartProvider>
-          <KopiKuApp />
-        </CartProvider>
-      </NotificationProvider>
-    </ToastProvider>
+    <MotionConfig reducedMotion="user">
+      <ToastProvider>
+        <NotificationProvider>
+          <CartProvider>
+            <KopiKuApp />
+          </CartProvider>
+        </NotificationProvider>
+      </ToastProvider>
+    </MotionConfig>
   );
 }

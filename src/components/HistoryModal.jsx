@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Receipt, Calendar, RotateCcw, AlertTriangle, ChevronRight, Printer } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 import Modal from "./Modal";
 import ReceiptView from "./ReceiptView";
 import { formatRupiah } from "../utils/pricing";
@@ -128,19 +129,29 @@ export default function HistoryModal({
                   </div>
 
                   
-                  {isSelected && (
-                    <div className="mt-4 pt-3 border-t border-dashed border-stone-200 space-y-3">
-                      <ReceiptView order={order} />
-                      <button
-                        type="button"
-                        onClick={() => window.print()}
-                        className="print:hidden w-full py-2 bg-stone-200/90 hover:bg-stone-300 text-coffee text-[11px] font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-98"
+                  <AnimatePresence initial={false}>
+                    {isSelected && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.22 }}
+                        className="overflow-hidden"
                       >
-                        <Printer className="w-3.5 h-3.5 text-stone-700" />
-                        <span>Cetak Struk Ini</span>
-                      </button>
-                    </div>
-                  )}
+                        <div className="mt-4 pt-3 border-t border-dashed border-stone-200 space-y-3">
+                          <ReceiptView order={order} />
+                          <button
+                            type="button"
+                            onClick={() => window.print()}
+                            className="print:hidden w-full py-2 bg-stone-200/90 hover:bg-stone-300 text-coffee text-[11px] font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-98"
+                          >
+                            <Printer className="w-3.5 h-3.5 text-stone-700" />
+                            <span>Cetak Struk Ini</span>
+                          </button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })}

@@ -1,5 +1,6 @@
 import { useMemo, useState, useEffect } from "react";
 import { SearchX } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 import MenuCard from "./MenuCard";
 import { CATEGORIES, HERO_FEATURED_IDS } from "../data/menu";
 import { formatRupiah } from "../utils/pricing";
@@ -98,22 +99,49 @@ export default function MainContent({
 
           <div className="relative z-10">
             <h2 className="text-4xl sm:text-5xl font-serif font-bold text-rosewood leading-[1.15] tracking-tight">
-              Kopi hangat,
-              <br />
-              pastri pagi.
+              <span className="block overflow-hidden">
+                <motion.span
+                  className="block"
+                  initial={{ y: "100%", opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  Kopi hangat,
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden">
+                <motion.span
+                  className="block"
+                  initial={{ y: "100%", opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  pastri pagi.
+                </motion.span>
+              </span>
             </h2>
-            <p className="text-[#654A53] text-xs sm:text-sm leading-relaxed max-w-xs sm:max-w-sm mt-5">
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.22 }}
+              className="text-[#654A53] text-xs sm:text-sm leading-relaxed max-w-xs sm:max-w-sm mt-5"
+            >
               Dari cappuccino sampai croissant mentega, pilih pesananmu langsung dari menu kedai.
-            </p>
+            </motion.p>
           </div>
 
-          <a
+          <motion.a
             href="#menu-kedai"
-            className="relative z-10 mt-8 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#8C2F4F] via-[#75243F] to-[#40222E] hover:from-[#9D3659] hover:to-[#4F2B39] text-white text-xs sm:text-sm font-semibold transition-all hover:shadow-md hover:shadow-[#8C2F4F]/25 active:scale-95 w-fit shadow-xs"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.3 }}
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.96 }}
+            className="relative z-10 mt-8 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#8C2F4F] via-[#75243F] to-[#40222E] hover:from-[#9D3659] hover:to-[#4F2B39] text-white text-xs sm:text-sm font-semibold transition-shadow hover:shadow-md hover:shadow-[#8C2F4F]/25 w-fit shadow-xs"
           >
             <span>Lihat menu</span>
             <span className="text-sm font-bold">↘</span>
-          </a>
+          </motion.a>
         </div>
 
         {/* Right Column: Rotating Hero Menu Photos (every 3 seconds) + Caption Bar */}
@@ -151,14 +179,32 @@ export default function MainContent({
             ))}
           </div>
 
-          {/* Blue Caption Bar with Baby Blue Denim Gradient & Item Details */}
-          <div className="relative z-10 px-6 py-2.5 bg-gradient-to-r from-[#D7E6F5] via-[#C0D6ED] to-[#ABC7E6] text-[#40222E] flex items-center justify-between text-xs font-semibold shadow-xs">
-            <span key={`name-${currentHero.name}`} className="animate-fade-in font-bold">
-              {currentHero.name}
-            </span>
-            <span key={`price-${currentHero.price}`} className="animate-fade-in font-extrabold">
-              {formatRupiah(currentHero.price)}
-            </span>
+          {/* Blue Caption Bar with Baby Blue Denim Gradient & Masked Text Swap */}
+          <div className="relative z-10 px-6 py-2.5 bg-gradient-to-r from-[#D7E6F5] via-[#C0D6ED] to-[#ABC7E6] text-[#40222E] flex items-center justify-between text-xs font-semibold shadow-xs overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={`name-${currentHero.name}`}
+                initial={{ y: 8, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -8, opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                className="font-bold"
+              >
+                {currentHero.name}
+              </motion.span>
+            </AnimatePresence>
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={`price-${currentHero.price}-${currentHero.id}`}
+                initial={{ y: 8, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -8, opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                className="font-extrabold"
+              >
+                {formatRupiah(currentHero.price)}
+              </motion.span>
+            </AnimatePresence>
           </div>
         </div>
       </section>
@@ -229,13 +275,21 @@ export default function MainContent({
                 type="button"
                 key={cat}
                 onClick={() => onSelectCategory(cat)}
-                className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 ${isSelected
-                  ? "bg-gradient-to-r from-[#8C2F4F] via-[#75243F] to-[#40222E] text-white shadow-sm shadow-[#8C2F4F]/25"
-                  : "text-stone-700 hover:text-coffee hover:bg-gradient-to-r hover:from-[#FEFAE0]/80 hover:to-[#FEFAE0]/50"
-                  }`}
+                className={`relative flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors duration-200 ${
+                  isSelected
+                    ? "text-white"
+                    : "text-stone-700 hover:text-coffee hover:bg-gradient-to-r hover:from-[#FEFAE0]/80 hover:to-[#FEFAE0]/50"
+                }`}
               >
-                <span>{cat}</span>
-                <span className="text-[11px] opacity-80">{count}</span>
+                {isSelected && (
+                  <motion.span
+                    layoutId="activeCategoryPill"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#8C2F4F] via-[#75243F] to-[#40222E] shadow-sm shadow-[#8C2F4F]/25"
+                  />
+                )}
+                <span className="relative z-10">{cat}</span>
+                <span className="relative z-10 text-[11px] opacity-80">{count}</span>
               </button>
             );
           })}
@@ -265,11 +319,12 @@ export default function MainContent({
             </button>
           </div>
         ) : (
-          <div
+          <motion.div
+            layout
             aria-label="Daftar Menu KopiKu"
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-2"
           >
-            {filteredAndSortedItems.map((item) => {
+            {filteredAndSortedItems.map((item, idx) => {
               const isFav = favorites.some((f) => f.id === item.id);
               const cartItem = cartItems.find((ci) => ci.id === item.id);
               const inCartQty = cartItem ? cartItem.quantity : 0;
@@ -277,6 +332,7 @@ export default function MainContent({
               return (
                 <MenuCard
                   key={item.id}
+                  index={idx}
                   item={item}
                   isFavorite={isFav}
                   onToggleFavorite={onToggleFavorite}
@@ -287,7 +343,7 @@ export default function MainContent({
                 />
               );
             })}
-          </div>
+          </motion.div>
         )}
       </section>
     </main>

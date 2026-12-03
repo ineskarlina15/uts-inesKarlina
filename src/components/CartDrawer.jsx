@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { X, Trash2, Plus, Minus, Tag, ArrowRight, ShoppingBag, Utensils } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 import { useCart } from "../context/CartContext";
 import { formatRupiah } from "../utils/pricing";
 import { FALLBACK_IMAGE } from "../data/menu";
@@ -20,7 +21,16 @@ export default function CartDrawer({ isOpen, onClose, onCheckoutSuccess }) {
   const [tableNumber, setTableNumber] = useState("");
   const [orderNotes, setOrderNotes] = useState("");
 
-  if (!isOpen) return null;
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e) => e.key === "Escape" && onClose();
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isOpen, onClose]);
 
   const handleApplyPromo = (e) => {
     e.preventDefault();
@@ -41,18 +51,28 @@ export default function CartDrawer({ isOpen, onClose, onCheckoutSuccess }) {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 overflow-hidden bg-black/60 backdrop-blur-xs animate-fade-in"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Keranjang Belanja"
-      onClick={onClose}
-    >
-      <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
-        <aside
-          className="w-screen max-w-md bg-white shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out animate-slide-left"
-          onClick={(e) => e.stopPropagation()}
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-50 overflow-hidden bg-black/60 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Keranjang Belanja"
+          onClick={onClose}
         >
+          <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
+            <motion.aside
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", stiffness: 340, damping: 32 }}
+              className="w-screen max-w-md bg-white shadow-2xl flex flex-col"
+              onClick={(e) => e.stopPropagation()}
+            >
           
           <div className="px-6 py-5 bg-gradient-to-r from-[#FFFFFF] via-[#FEFAE0]/85 to-[#FFFFFF] border-b border-stone-200 flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -83,11 +103,17 @@ export default function CartDrawer({ isOpen, onClose, onCheckoutSuccess }) {
                 <p className="text-xs text-stone-500 mt-1">Pilih menu favoritmu dan tambahkan ke sini.</p>
               </div>
             ) : (
-              items.map((item) => (
-                <div
-                  key={item.id}
-                  className="flex items-center gap-3.5 p-3 rounded-xl bg-stone-50 border border-stone-200/80"
-                >
+              <AnimatePresence initial={false}>
+                {items.map((item) => (
+                  <motion.div
+                    layout
+                    key={item.id}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, x: 24 }}
+                    transition={{ duration: 0.2 }}
+                    className="flex items-center gap-3.5 p-3 rounded-xl bg-stone-50 border border-stone-200/80"
+                  >
                   <img
                     src={item.image}
                     alt={item.name}
@@ -146,8 +172,9 @@ export default function CartDrawer({ isOpen, onClose, onCheckoutSuccess }) {
                       </button>
                     </div>
                   </div>
-                </div>
-              ))
+                  </motion.div>
+                ))}
+              </AnimatePresence>
             )}
           </div>
 
@@ -305,8 +332,10 @@ export default function CartDrawer({ isOpen, onClose, onCheckoutSuccess }) {
               </button>
             </div>
           )}
-        </aside>
+        </motion.aside>
       </div>
-    </div>
+    </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
