@@ -36,7 +36,6 @@ export default function Modal({ isOpen, onClose, title, children, maxWidth = "ma
             className={`relative w-full ${maxWidth} bg-white rounded-2xl shadow-2xl border border-stone-200 overflow-hidden`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="h-1 w-full bg-gradient-to-r from-rosewood via-botticelli to-lemon" />
             <div className="flex items-center justify-between px-6 py-4 border-b border-stone-100 bg-canvas/40">
               <h2 id="modal-title" className="text-lg font-bold text-coffee">
                 {title}

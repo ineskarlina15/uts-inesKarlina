@@ -14,9 +14,7 @@ export default function Header({
   const { unreadCount } = useNotifications();
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FAF8F2]/95 backdrop-blur-md border-b border-stone-200/80 shadow-2xs">
-      {/* Subtle brand theme gradient accent line */}
-      <div className="h-0.5 sm:h-1 w-full bg-gradient-to-r from-rosewood via-botticelli to-lemon opacity-90" />
+    <header className="sticky top-0 z-40 bg-canvas/95 backdrop-blur-md border-b border-stone-200/80 shadow-2xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
 
         {/* Brand / Logo */}
@@ -76,7 +74,7 @@ export default function Header({
             type="button"
             onClick={onOpenCart}
             aria-label={`Buka keranjang belanja, ${totalCount} item`}
-            className="flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 bg-gradient-to-r from-[#8C2F4F] via-[#75243F] to-[#40222E] hover:from-[#9D3659] hover:to-[#4F2B39] text-white rounded-xl shadow-sm shadow-[#8C2F4F]/25 transition-all active:scale-95"
+            className="flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 bg-rosewood hover:bg-rosewood/90 text-white rounded-xl shadow-xs transition-all active:scale-95"
           >
             <ShoppingCart className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white" />
             <span className="text-xs sm:text-sm font-semibold tracking-wide">Keranjang</span>

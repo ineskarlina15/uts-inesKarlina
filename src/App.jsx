@@ -310,7 +310,7 @@ function KopiKuApp() {
                   setInfoItem(null);
                 }}
                 disabled={infoItem.stock <= 0}
-                className="px-5 py-2.5 bg-gradient-to-r from-[#8C2F4F] via-[#75243F] to-[#40222E] hover:from-[#9D3659] hover:to-[#4F2B39] text-white text-xs font-bold rounded-xl transition-all hover:shadow-md hover:shadow-[#8C2F4F]/25 active:scale-95 disabled:bg-stone-200 disabled:text-stone-400 flex items-center gap-1.5"
+                className="px-5 py-2.5 bg-rosewood hover:bg-rosewood/90 text-white text-xs font-bold rounded-xl transition-all active:scale-95 disabled:bg-stone-200 disabled:text-stone-400 flex items-center gap-1.5"
               >
                 <Plus className="w-4 h-4" />
                 <span>Tambahkan ke Keranjang</span>
@@ -390,7 +390,7 @@ function KopiKuApp() {
               <div className="flex justify-end pt-1">
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-gradient-to-r from-[#8C2F4F] via-[#75243F] to-[#40222E] hover:from-[#9D3659] hover:to-[#4F2B39] text-white text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all hover:shadow-md hover:shadow-[#8C2F4F]/25 active:scale-95 shadow-sm"
+                  className="px-4 py-2 bg-rosewood hover:bg-rosewood/90 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all active:scale-95 shadow-sm"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Kirim Ulasan</span>
@@ -489,7 +489,7 @@ function KopiKuApp() {
               <button
                 type="button"
                 onClick={() => setReceiptOrder(null)}
-                className="flex-1 py-3 bg-gradient-to-r from-[#8C2F4F] via-[#75243F] to-[#40222E] hover:from-[#9D3659] hover:to-[#4F2B39] text-white text-xs font-bold rounded-xl transition-all shadow-md hover:shadow-[#8C2F4F]/30 active:scale-95 cursor-pointer"
+                className="flex-1 py-3 bg-rosewood hover:bg-rosewood/90 text-white text-xs font-bold rounded-xl transition-all shadow-md active:scale-95 cursor-pointer"
               >
                 Selesai & Tutup
               </button>

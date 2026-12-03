@@ -74,7 +74,7 @@ export default function CartDrawer({ isOpen, onClose, onCheckoutSuccess }) {
               onClick={(e) => e.stopPropagation()}
             >
           
-          <div className="px-6 py-5 bg-gradient-to-r from-[#FFFFFF] via-[#FEFAE0]/85 to-[#FFFFFF] border-b border-stone-200 flex items-center justify-between">
+          <div className="px-6 py-5 bg-canvas/60 border-b border-stone-200 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ShoppingBag className="w-5 h-5 text-rosewood" />
               <h2 className="text-lg font-bold text-coffee">Keranjang Pesanan</h2>
@@ -258,7 +258,7 @@ export default function CartDrawer({ isOpen, onClose, onCheckoutSuccess }) {
                       onClick={() => setOrderType(type)}
                       className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
                         orderType === type
-                          ? "bg-gradient-to-r from-[#8C2F4F] to-[#40222E] text-white border-transparent shadow-xs"
+                          ? "bg-rosewood text-white border-rosewood shadow-xs"
                           : "bg-stone-50 text-stone-600 border-stone-200 hover:bg-stone-100"
                       }`}
                     >
@@ -325,7 +325,7 @@ export default function CartDrawer({ isOpen, onClose, onCheckoutSuccess }) {
               <button
                 type="button"
                 onClick={handleCheckout}
-                className="w-full py-3.5 bg-gradient-to-r from-[#8C2F4F] via-[#75243F] to-[#40222E] hover:from-[#9D3659] hover:to-[#4F2B39] text-white font-bold rounded-xl shadow-lg shadow-[#8C2F4F]/25 transition-transform active:scale-98 flex items-center justify-center gap-2"
+                className="w-full py-3.5 bg-rosewood hover:bg-rosewood/90 text-white font-bold rounded-xl shadow-md transition-transform active:scale-98 flex items-center justify-center gap-2"
               >
                 <span>Konfirmasi Pembayaran</span>
                 <ArrowRight className="w-4 h-4" />

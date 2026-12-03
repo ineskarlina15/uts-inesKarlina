@@ -38,11 +38,8 @@ export default function MenuCard({
           loading="lazy"
         />
 
-        {/* Soft gradient overlay on image */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
-
-        {/* Kategori Badge with Expresso Plum & Cherry Corduroy Theme */}
-        <span className="absolute top-3 left-3 px-3 py-1 bg-gradient-to-r from-[#40222E]/95 via-[#5D283C]/90 to-[#8C2F4F]/90 backdrop-blur-xs text-lemon text-xs font-semibold rounded-full shadow-xs border border-white/10">
+        {/* Kategori Badge */}
+        <span className="absolute top-3 left-3 px-3 py-1 bg-coffee/90 backdrop-blur-xs text-lemon text-xs font-semibold rounded-full shadow-xs">
           {item.category}
         </span>
 
@@ -117,7 +114,7 @@ export default function MenuCard({
               title={isFavorite ? "Hapus dari Favorit" : "Tambah ke Favorit"}
               className={`p-2 rounded-xl transition-colors duration-200 ${
                 isFavorite
-                  ? "bg-gradient-to-r from-rosewood/20 to-rosewood/10 text-rosewood hover:bg-rosewood/25"
+                  ? "bg-rosewood/15 text-rosewood hover:bg-rosewood/25"
                   : "text-stone-600 bg-stone-100 hover:bg-stone-200 hover:text-coffee"
               }`}
             >
@@ -162,7 +159,7 @@ export default function MenuCard({
               className={`flex items-center gap-1 px-3 py-2 rounded-xl font-semibold text-xs transition-colors duration-200 ${
                 isOutOfStock || isMaxInCart
                   ? "bg-stone-200 text-stone-400 cursor-not-allowed"
-                  : "bg-gradient-to-r from-[#8C2F4F] via-[#75243F] to-[#40222E] hover:from-[#9D3659] hover:to-[#4F2B39] text-white shadow-xs shadow-[#8C2F4F]/20"
+                  : "bg-rosewood hover:bg-rosewood/90 text-white shadow-xs"
               }`}
             >
               {cartQuantity > 0 ? (

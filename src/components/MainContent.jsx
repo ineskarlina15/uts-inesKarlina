@@ -92,12 +92,8 @@ export default function MainContent({
       {/* Hero Section Banner */}
       <section className="mb-10 sm:mb-12 rounded-3xl overflow-hidden border border-stone-200/80 shadow-xs grid grid-cols-1 md:grid-cols-2">
         {/* Left Column: Greeting & Copy */}
-        <div className="bg-gradient-to-br from-[#FFFFFF] via-[#FEFAE0] to-[#F5EED0] p-8 sm:p-12 lg:p-14 flex flex-col justify-between relative overflow-hidden">
-          {/* Subtle warm ambient glows */}
-          <div className="absolute -top-14 -left-14 w-44 h-44 rounded-full bg-white/50 blur-2xl pointer-events-none" />
-          <div className="absolute -bottom-14 -right-14 w-44 h-44 rounded-full bg-[#EBDDB5]/30 blur-2xl pointer-events-none" />
-
-          <div className="relative z-10">
+        <div className="bg-lemon p-8 sm:p-12 lg:p-14 flex flex-col justify-between">
+          <div>
             <h2 className="text-4xl sm:text-5xl font-serif font-bold text-rosewood leading-[1.15] tracking-tight">
               <span className="block overflow-hidden">
                 <motion.span
@@ -137,7 +133,7 @@ export default function MainContent({
             transition={{ duration: 0.45, delay: 0.3 }}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.96 }}
-            className="relative z-10 mt-8 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#8C2F4F] via-[#75243F] to-[#40222E] hover:from-[#9D3659] hover:to-[#4F2B39] text-white text-xs sm:text-sm font-semibold transition-shadow hover:shadow-md hover:shadow-[#8C2F4F]/25 w-fit shadow-xs"
+            className="mt-8 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-rosewood hover:bg-rosewood/90 text-white text-xs sm:text-sm font-semibold transition-colors w-fit shadow-xs"
           >
             <span>Lihat menu</span>
             <span className="text-sm font-bold">↘</span>
@@ -159,9 +155,6 @@ export default function MainContent({
             />
           ))}
 
-          {/* Aesthetic vignette gradient overlay on hero image */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10 pointer-events-none" />
-
           {/* Slideshow Indicator Dots */}
           <div className="absolute top-4 right-4 z-10 flex items-center gap-1.5 bg-black/40 backdrop-blur-xs px-2.5 py-1 rounded-full">
             {heroFeatured.map((item, idx) => (
@@ -179,8 +172,8 @@ export default function MainContent({
             ))}
           </div>
 
-          {/* Blue Caption Bar with Baby Blue Denim Gradient & Masked Text Swap */}
-          <div className="relative z-10 px-6 py-2.5 bg-gradient-to-r from-[#D7E6F5] via-[#C0D6ED] to-[#ABC7E6] text-[#40222E] flex items-center justify-between text-xs font-semibold shadow-xs overflow-hidden">
+          {/* Blue Caption Bar with Solid Baby Blue Denim & Masked Text Swap */}
+          <div className="relative z-10 px-6 py-2.5 bg-botticelli text-coffee flex items-center justify-between text-xs font-semibold shadow-xs overflow-hidden">
             <AnimatePresence mode="wait">
               <motion.span
                 key={`name-${currentHero.name}`}
@@ -278,14 +271,14 @@ export default function MainContent({
                 className={`relative flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors duration-200 ${
                   isSelected
                     ? "text-white"
-                    : "text-stone-700 hover:text-coffee hover:bg-gradient-to-r hover:from-[#FEFAE0]/80 hover:to-[#FEFAE0]/50"
+                    : "text-stone-700 hover:text-coffee hover:bg-lemon/80"
                 }`}
               >
                 {isSelected && (
                   <motion.span
                     layoutId="activeCategoryPill"
                     transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#8C2F4F] via-[#75243F] to-[#40222E] shadow-sm shadow-[#8C2F4F]/25"
+                    className="absolute inset-0 rounded-xl bg-rosewood shadow-xs"
                   />
                 )}
                 <span className="relative z-10">{cat}</span>

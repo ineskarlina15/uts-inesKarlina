@@ -9,7 +9,7 @@ const FOOTER_CATEGORIES = [
 
 export default function Footer() {
   return (
-    <footer className="bg-gradient-to-b from-[#40222E] via-[#301621] to-[#1F0C15] text-[#E0D2D9] pt-14 pb-8 border-t border-purple-950/40 mt-16">
+    <footer className="bg-coffee text-stone-300 pt-14 pb-8 border-t border-white/10 mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Main Footer Grid - 3 Rapi & Proporsional Columns */}
@@ -18,7 +18,7 @@ export default function Footer() {
           {/* Kolom 1: Brand & Filosofi (5 Span) */}
           <div className="md:col-span-5 space-y-3.5">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#8C2F4F] to-[#40222E] flex items-center justify-center text-white shadow-sm border border-white/10">
+              <div className="w-9 h-9 rounded-xl bg-rosewood flex items-center justify-center text-white shadow-xs">
                 <Coffee className="w-5 h-5" />
               </div>
               <span className="text-2xl font-serif font-bold tracking-tight text-white">
@@ -30,7 +30,7 @@ export default function Footer() {
               Kopi hangat, pastri pagi. Menyajikan seduhan kopi arabika pilihan dan kudapan segar setiap hari dengan suasana nyaman untuk menemani aktivitas harianmu.
             </p>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-white/10 via-white/5 to-white/10 border border-white/15 text-[11px] text-stone-200 font-medium shadow-2xs">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[11px] text-stone-200 font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-rosewood shrink-0"></span>
               <span>100% Biji Arabika Pilihan • Fresh Bakery Harian</span>
             </div>
